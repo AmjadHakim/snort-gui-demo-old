@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snort GUI</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="index.js?v=7"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell single">
+      <header class="hero">
+        <p class="eyebrow">Snort GUI</p>
+        <h1>Control Panel</h1>
+      </header>
+
+      <section class="panel">
+        <div class="quick-start">
+          <div>
+            <span class="badge">Quick Start</span>
+            <h2>Pick a section</h2>
+            <p>
+              Use these buttons to jump straight to the page you need.
+            </p>
+          </div>
+          <div class="quick-actions">
+            <a class="primary-link" href="local.html">1) Local Setup</a>
+            <a class="primary-link" href="network.html">2) Alerts + Rules</a>
+            <a class="primary-link" href="ids.html?v=4">3) Live IDS</a>
+            <a class="primary-link" href="service.html">4) Service Control</a>
+          </div>
+        </div>
+        <div class="panel-header">
+          <h2>Server IPs</h2>
+          <button class="ghost small" id="refresh-host" type="button">
+            Refresh
+          </button>
+        </div>
+        <ul class="stat-list" id="host-ips"></ul>
+      </section>
+    </main>
+    <script defer src="logout.js?v=1"></script>
+      <script defer src="theme.js?v=1"></script>
+  </body>
+</html>

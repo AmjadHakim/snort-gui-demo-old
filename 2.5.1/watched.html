@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snort GUI - Watched PCs</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo-data.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="watched.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div><div class="bg-orb orb-b"></div>
+    <main class="shell single">
+      <header class="hero"><p class="eyebrow">Snort GUI</p><h1>Watched PCs</h1><p class="subtitle">Follow the PCs you choose by MAC address, and see what each one does. <a href="guide.html#use-watched">How to use this page</a></p></header>
+
+      <section class="panel">
+        <h2>Your list</h2>
+        <p class="muted" id="watched-status">Loading...</p>
+        <p class="login-error" id="watched-error" role="alert" hidden></p>
+        <ul class="watched-list" id="watched-list"></ul>
+        <p class="dashboard-note">Only traffic that reaches this computer can be seen. To see everything a PC does, Snort must run on the router or on a switch port that copies all traffic. Page contents are encrypted and are not shown.</p>
+      </section>
+
+      <section class="panel" id="watched-activity" aria-labelledby="activity-title" hidden>
+        <div class="panel-header">
+          <h2 id="activity-title"></h2>
+          <button class="ghost small" id="activity-close" type="button">Close</button>
+        </div>
+        <div class="field-grid">
+          <div class="field-group"><label for="activity-hours">Time</label><select id="activity-hours"><option value="1">Last hour</option><option value="24" selected>Last 24 hours</option><option value="168">Last 7 days</option><option value="720">Last 30 days</option></select></div>
+          <div class="field-group"><label for="activity-kind">Show</label><select id="activity-kind"><option value="all">Everything</option><option value="warning">Warnings</option><option value="website">Website lookups</option><option value="normal">Normal activity</option></select></div>
+        </div>
+        <p class="muted" id="activity-status" aria-live="polite"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Activity of this PC">
+          <table class="dashboard-table activity-table">
+            <thead><tr><th>Last time</th><th>What</th><th>Type</th><th>From and to</th><th>Count</th></tr></thead>
+            <tbody id="activity-rows"></tbody>
+          </table>
+        </div>
+        <p class="dashboard-note">Repeats within an hour share one row. A lookup shows that the PC asked for a name. Apps and updates do this too, so it does not prove that a person opened the website. A VPN or encrypted DNS hides most names.</p>
+      </section>
+
+      <section class="panel admin-only" id="watched-edit">
+        <h2 id="form-title">Add a PC</h2>
+        <p class="muted">Only watch PCs that you own or manage, and tell the people who use them.</p>
+        <form class="form" id="watched-form">
+          <div class="field-grid">
+            <div class="field-group"><label for="pc-name">Name</label><input id="pc-name" maxlength="40" placeholder="Office PC" autocomplete="off" required /></div>
+            <div class="field-group"><label for="pc-mac">MAC address</label><input id="pc-mac" maxlength="17" placeholder="02:00:00:aa:bb:cc" autocomplete="off" spellcheck="false" /></div>
+            <div class="field-group"><label for="pc-ip">Bind to IP address (optional)</label><input id="pc-ip" maxlength="45" placeholder="192.0.2.20" autocomplete="off" spellcheck="false" /></div>
+          </div>
+          <p class="muted">With a bound IP address, you get a warning when another device uses it, or when this PC uses another IPv4 address. The GUI only checks this. To make the PC always get the same address, also reserve it for this MAC address in your router's DHCP settings. Without a MAC address, the PC is followed by the IP address alone.</p>
+          <p class="login-error" id="form-error" role="alert" hidden></p>
+          <div class="panel-actions">
+            <button class="primary" id="form-save" type="submit">Watch this PC</button>
+            <button class="ghost small" id="form-cancel" type="button" hidden>Cancel</button>
+          </div>
+        </form>
+        <div id="device-choice">
+          <h3>Devices seen on the network</h3>
+          <p class="muted" id="device-status"></p>
+          <ul class="stat-list watched-devices" id="device-list"></ul>
+        </div>
+      </section>
+    </main>
+    <script defer src="logout.js"></script>
+    <script defer src="theme.js"></script>
+  </body>
+</html>

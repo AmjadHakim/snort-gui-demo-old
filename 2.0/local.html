@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local Setup</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="local.js?v=2"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">Local Setup</p>
+        <h1>System and Config</h1>
+        <p class="subtitle">View the interface Snort uses and its configuration paths.</p>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Detected Settings</h2>
+          <button class="ghost small" id="refresh-local" type="button">
+            Refresh
+          </button>
+        </div>
+        <p class="muted" id="config-status">Waiting for server...</p>
+        <div class="focus-card">
+          <div class="focus-item">
+            <span>Snort network interface (Wi-Fi / Ethernet)</span>
+            <strong id="interface-name">-</strong>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-row">
+            <span>Config path</span>
+            <strong id="config-path">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>Alert log</span>
+            <strong id="log-path">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>Rules directory</span>
+            <strong id="rules-dir">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <aside class="summary">
+        <a class="nav-card" href="index.html">
+          <div>
+            <span class="badge">Back</span>
+            <h2>Return Home</h2>
+            <p>Go back to the main menu.</p>
+          </div>
+        </a>
+      </aside>
+    </main>
+    <script defer src="logout.js?v=1"></script>
+      <script defer src="theme.js?v=1"></script>
+  </body>
+</html>

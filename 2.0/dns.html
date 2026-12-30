@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DNS Activity</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="dns.js?v=3"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <main class="shell single dns-activity-shell">
+      <header class="hero dns-activity-hero">
+        <p class="eyebrow">DNS monitoring</p>
+        <h1>DNS Activity</h1>
+        <p class="subtitle">Monitor DNS queries and see which device requested which domain, where the request was sent, and the resolved destination.</p>
+      </header>
+      <nav class="section-nav" aria-label="DNS navigation">
+        <a href="network.html">Back to Network Dashboard</a>
+        <a href="index.html">Home</a>
+      </nav>
+
+      <section class="dns-summary-grid" aria-label="DNS request summary">
+        <article class="dns-summary-card">
+          <span class="dns-summary-icon" aria-hidden="true">◷</span>
+          <div><h2>Total DNS Requests</h2><strong id="dns-total-count">0</strong><p>Requests currently captured</p></div>
+        </article>
+        <article class="dns-summary-card">
+          <span class="dns-summary-icon" aria-hidden="true">◎</span>
+          <div><h2>Unique Domains</h2><strong id="dns-domain-count">0</strong><p>Distinct queried hostnames</p></div>
+        </article>
+        <article class="dns-summary-card dns-summary-attention">
+          <span class="dns-summary-icon" aria-hidden="true">!</span>
+          <div><h2>Suspicious Queries</h2><strong id="dns-suspicious-count">—</strong><p id="dns-suspicious-note">Detection data unavailable</p></div>
+        </article>
+      </section>
+
+      <section class="panel dns-flow-panel" aria-labelledby="dns-flow-title">
+        <div class="dns-flow-intro">
+          <h2 id="dns-flow-title">DNS Communication Flow</h2>
+          <p class="muted">Select a request below to follow its path across your network.</p>
+        </div>
+        <div class="dns-flow" aria-live="polite">
+          <article class="dns-flow-card"><span aria-hidden="true">▣</span><small>Source PC</small><strong id="flow-client">Select a request</strong><em>Client</em></article>
+          <span class="dns-flow-arrow" aria-hidden="true">→</span>
+          <article class="dns-flow-card"><span aria-hidden="true">▤</span><small>DNS Server</small><strong id="flow-server">—</strong><em>Resolver receiving query</em></article>
+          <span class="dns-flow-arrow" aria-hidden="true">→</span>
+          <article class="dns-flow-card"><span aria-hidden="true">◎</span><small>Requested Domain</small><strong id="flow-domain">—</strong><em>DNS question</em></article>
+          <span class="dns-flow-arrow" aria-hidden="true">→</span>
+          <article class="dns-flow-card"><span aria-hidden="true">⌖</span><small>Resolved IP</small><strong id="flow-ip">—</strong><em>DNS response</em></article>
+        </div>
+      </section>
+
+      <section class="panel dns-page-panel">
+        <div class="panel-header dns-requests-heading">
+          <div><h2>Recent DNS Requests</h2><p id="dns-page-status" class="muted" role="status" aria-live="polite">Loading DNS queries...</p></div>
+          <div class="dns-header-actions">
+            <button id="refresh-dns" class="ghost small" type="button">Refresh</button>
+            <button id="export-dns-pdf" class="primary small" type="button">Export PDF</button>
+          </div>
+        </div>
+        <div class="dns-list-controls">
+          <label for="dns-search">Search domain or IP</label>
+          <input id="dns-search" type="search" placeholder="Search domain or IP..." autocomplete="off" />
+          <label for="dns-time-filter">Time range</label>
+          <select id="dns-time-filter">
+            <option value="all">All captured time</option>
+            <option value="15">Last 15 minutes</option>
+            <option value="60">Last 1 hour</option>
+            <option value="360">Last 6 hours</option>
+            <option value="1440">Last 24 hours</option>
+          </select>
+          <label for="dns-domain-filter">Domain</label>
+          <select id="dns-domain-filter">
+            <option value="all">All domains</option>
+          </select>
+          <label for="dns-status-filter">Status</label>
+          <select id="dns-status-filter">
+            <option value="all">All statuses</option>
+            <option value="Normal">Normal</option>
+            <option value="Suspicious">Suspicious</option>
+            <option value="Unknown">Unknown</option>
+          </select>
+          <label for="dns-destination-filter">Destination IP</label>
+          <input id="dns-destination-filter" type="text" inputmode="url" placeholder="Destination IP (optional)" autocomplete="off" />
+          <label for="dns-report-start">Report start date</label>
+          <input id="dns-report-start" type="date" aria-label="Report start date" />
+          <label for="dns-report-end">Report end date</label>
+          <input id="dns-report-end" type="date" aria-label="Report end date" />
+        </div>
+        <div class="dns-table-scroll" tabindex="0" aria-label="DNS request results">
+          <table class="dashboard-table dns-table">
+            <thead><tr><th aria-label="Expand details"></th><th>Time</th><th>Source PC (Client IP)</th><th>Destination DNS Server</th><th>Requested Domain</th><th>Resolved IP (Destination)</th><th>Status</th></tr></thead>
+            <tbody id="dns-query-list"><tr><td colspan="7">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script defer src="logout.js?v=1"></script>
+    <script defer src="theme.js?v=1"></script>
+  </body>
+</html>

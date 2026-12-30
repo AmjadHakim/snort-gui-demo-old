@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin accounts · Snort GUI</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo-data.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="admins.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div><div class="bg-orb orb-b"></div>
+    <main class="shell single">
+      <header class="hero"><p class="eyebrow">Snort GUI</p><h1>Admin accounts</h1><p class="subtitle">Create an account for another administrator or an auditor.</p></header>
+      <section class="panel">
+        <h2>Existing accounts</h2>
+        <p class="muted" id="admin-limit"></p>
+        <ul class="stat-list" id="admin-list"><li>Loading accounts…</li></ul>
+      </section>
+      <section class="panel">
+        <h2>Create account</h2>
+        <p class="muted">An <strong>auditor</strong> can see the alerts, reports, activity log, Live IDS and DNS pages, but cannot change anything. An <strong>administrator</strong> can also change the rules and settings, control Snort, and manage accounts. A temporary username and password will be generated. The new user must choose a username and password, enroll an authenticator, and save a 12-word recovery phrase on first sign-in. Snort service and rule changes also require a valid Ubuntu administrator password.</p>
+        <form id="admin-create-form">
+          <label for="admin-name-start">Starting username</label>
+          <input id="admin-name-start" minlength="3" maxlength="64" value="user" required />
+          <label for="admin-role">Account type</label>
+          <select id="admin-role">
+            <option value="viewer">Auditor (view-only)</option>
+            <option value="admin">Administrator</option>
+          </select>
+          <button class="primary" type="submit" id="admin-create-button">Generate credentials</button>
+        </form>
+        <p class="login-error" id="admin-error" role="alert" hidden></p>
+        <section id="generated-credentials" class="panel" hidden aria-live="polite">
+          <h3>Temporary credentials (shown once)</h3>
+          <p><strong>Username:</strong> <code id="generated-username"></code></p>
+          <p><strong>Password:</strong> <code id="generated-password"></code></p>
+          <p class="muted">Give these directly to the new user. They must replace them during first sign-in.</p>
+        </section>
+        <a class="ghost button-link" href="activity.html">Activity log</a>
+      </section>
+    </main>
+    <script defer src="logout.js"></script>
+    <script defer src="theme.js"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin setup · Snort GUI</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo.js"></script>
+    <script defer src="setup.js?v=9"></script>
+  </head>
+  <body class="login-page">
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <main class="login-shell">
+      <section class="login-card" aria-labelledby="setup-title">
+        <p class="eyebrow">Snort GUI · First-time setup</p>
+        <h1 id="setup-title">Create admin account</h1>
+        <p class="muted" id="setup-description">Set your admin password. The app will generate a separate 12-word recovery phrase for you.</p>
+        <form id="setup-form">
+          <div id="account-step">
+            <p class="setup-instructions">Starter credentials are generated for this first admin. You can replace the username and password before continuing.</p>
+            <button class="ghost small" id="generate-starter" type="button">Generate starter username and password</button>
+            <p id="starter-credentials" class="muted" role="status" hidden></p>
+            <label for="username">Admin username</label>
+            <input id="username" autocomplete="username" minlength="3" maxlength="64" required />
+            <label for="password">Strong password</label>
+            <input id="password" type="password" autocomplete="new-password" minlength="12" placeholder="12+ characters with upper/lowercase, number, symbol" required />
+            <label for="confirmation">Confirm password</label>
+            <input id="confirmation" type="password" autocomplete="new-password" minlength="12" required />
+            <p class="setup-instructions">You’ll receive a separate recovery phrase to write down and confirm. It resets your GUI password if you forget it. It is not a crypto wallet phrase.</p>
+          </div>
+          <div id="totp-step" hidden>
+            <p class="recovery-warning"><strong>SAVE THESE 12 WORDS:</strong> Write this backup list on paper in the exact order shown and keep it somewhere private. Anyone who sees these words can reset your GUI password. Your authenticator code is still required to sign in. If you lose the phrase, it cannot be recovered. Enter the words below to prove you saved them.</p>
+            <div class="recovery-phrase-card"><code id="recovery-phrase-display"></code><button class="ghost small" id="copy-recovery-phrase" type="button">Copy phrase</button></div>
+            <label class="recovery-saved-check"><input id="recovery-saved" type="checkbox" /> I already saved the 12-word recovery passphrase.</label>
+            <label for="recovery-confirmation">Confirm the 12-word recovery phrase</label>
+            <input id="recovery-confirmation" autocomplete="off" spellcheck="false" placeholder="Enter all 12 words" />
+            <p class="setup-instructions setup-qr-heading">Scan this code in your authenticator app. If scanning isn’t available, use the setup key.</p>
+            <div class="setup-qr" id="setup-qr" hidden><img id="qr-image" alt="Authenticator setup QR code" /><p>Scan this with your authenticator app · 6 digits · 30 seconds</p></div>
+            <p class="setup-qr-fallback" id="qr-fallback" role="status" hidden>QR code unavailable. Enter the setup key manually.</p>
+            <div class="totp-secret-wrap"><code id="totp-secret"></code><button class="ghost small" id="copy-secret" type="button">Copy key</button></div>
+            <label for="code">Authenticator code</label>
+            <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code" />
+            <button class="login-back" id="back-button" type="button">Back to account details</button>
+          </div>
+          <p class="login-error" id="setup-error" role="alert" hidden></p>
+          <button class="login-submit" type="submit">Continue</button>
+        </form>
+        <p class="login-footnote">Demo: this account exists only in this browser tab, and nothing is sent anywhere. Don’t use a real password.</p>
+      </section>
+    </main>
+      <script defer src="theme.js?v=1"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reset password · Snort GUI</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo.js"></script>
+    <script defer src="recover.js?v=3"></script>
+  </head>
+  <body class="login-page">
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <main class="login-shell">
+      <section class="login-card" aria-labelledby="recovery-title">
+        <p class="eyebrow">Snort GUI · Account recovery</p>
+        <h1 id="recovery-title">Reset password</h1>
+        <p class="muted" id="recovery-description">Enter your saved 12-word phrase and choose a new password. Your authenticator app is still required to sign in.</p>
+        <form id="recovery-form">
+          <div id="reset-step">
+            <label for="username">Admin username</label>
+            <input id="username" autocomplete="username" required />
+            <label for="recovery-phrase">12-word recovery phrase</label>
+            <input id="recovery-phrase" type="password" autocomplete="off" required />
+            <label for="new-password">New strong password</label>
+            <input id="new-password" type="password" autocomplete="new-password" minlength="12" required />
+            <label for="confirmation">Confirm new password</label>
+            <input id="confirmation" type="password" autocomplete="new-password" minlength="12" required />
+          </div>
+          <div id="rotate-step" hidden>
+            <p class="recovery-warning"><strong>SAVE THESE 12 WORDS:</strong> Write this backup list on paper in the exact order shown and keep it somewhere private. Anyone who sees these words can reset your GUI password. Your authenticator code is still required to sign in. If you lose the phrase, it cannot be recovered. Enter the words below to prove you saved them.</p>
+            <div class="recovery-phrase-card"><code id="new-recovery-phrase"></code><button class="ghost small" id="copy-recovery" type="button">Copy phrase</button></div>
+            <label class="recovery-saved-check"><input id="recovery-saved" type="checkbox" /> I already saved the 12-word recovery passphrase.</label>
+            <label for="recovery-confirmation">Confirm the new 12-word phrase</label>
+            <input id="recovery-confirmation" autocomplete="off" spellcheck="false" placeholder="Enter all 12 words" />
+          </div>
+          <p class="login-error" id="recovery-error" role="alert" hidden></p>
+          <p class="recovery-success" id="recovery-success" role="status" hidden>Password reset and recovery phrase replaced. Sign in with your new password and authenticator code.</p>
+          <button class="login-submit" type="submit">Continue</button>
+        </form>
+        <p class="recovery-link"><a href="login.html">Back to sign in</a></p>
+      </section>
+    </main>
+      <script defer src="theme.js?v=1"></script>
+  </body>
+</html>

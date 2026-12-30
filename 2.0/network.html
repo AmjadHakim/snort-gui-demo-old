@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Network Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="network.js?v=48"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell network-shell">
+      <header class="hero">
+        <p class="eyebrow">Network</p>
+        <h1>Network Dashboard</h1>
+        <p class="subtitle">Monitor alert activity, IP traffic, and connected devices.</p>
+      </header>
+
+      <div class="section-nav-row">
+        <nav class="section-nav" aria-label="Network dashboard sections">
+          <a href="#activity-section">Overview</a>
+          <a href="#ip-monitoring">IP Monitoring</a>
+          <a href="#alert-insights">What Alerts May Indicate</a>
+          <a href="dns.html">DNS Queries</a>
+          <a href="#recent-alerts">Recent Alerts</a>
+          <a href="#network-settings">Network Setup</a>
+        </nav>
+        <a class="nav-card config-home" href="index.html">
+          <div>
+            <span class="badge">Exit</span>
+            <h2>Return Home</h2>
+            <p>Go back to the main menu.</p>
+          </div>
+        </a>
+      </div>
+
+      <aside class="summary config-summary" id="network-settings">
+        <section class="config-item server-ip-config">
+          <div class="panel-header">
+            <h2>Server IPs</h2>
+            <button class="ghost small" id="refresh-host" type="button">Refresh</button>
+          </div>
+          <p class="muted">This computer's addresses, for identification. Other devices connect only through the Tailscale HTTPS link.</p>
+          <ul class="stat-list" id="host-ips"></ul>
+        </section>
+      </aside>
+
+      <section class="panel dashboard-panel" id="activity-section">
+        <div class="panel-header">
+          <div>
+            <h2>Real-Time Alert Activity</h2>
+            <p class="muted">Snort detections over the last 60 seconds · refreshes every 10 seconds</p>
+          </div>
+          <span class="status-pill unknown" id="dashboard-live">Connecting</span>
+        </div>
+        <div class="dashboard-stats">
+          <article class="dashboard-stat"><span>Total alerts</span><strong id="stat-total">0</strong></article>
+          <article class="dashboard-stat"><span>Unique source IPs</span><strong id="stat-sources">0</strong></article>
+          <article class="dashboard-stat"><span>High priority</span><strong id="stat-high">0</strong></article>
+          <article class="dashboard-stat"><span>Flood-rule alerts</span><strong id="stat-flood">0</strong></article>
+          <article class="dashboard-stat"><span>Snort service</span><strong id="stat-service">Checking</strong></article>
+        </div>
+        <p class="dashboard-note">Flood rules from local.rules: ICMP echo ≥50, TCP SYN ≥100, or UDP ≥100 packets to one destination within 10 seconds. This count shows matching Snort alerts in the loaded log; it does not count all packets.</p>
+        <div class="dashboard-charts">
+          <div class="dashboard-chart-card">
+            <h3>Alert activity by priority</h3>
+            <div class="chart-legend"><span class="legend-high">High</span><span class="legend-medium">Medium</span><span class="legend-low">Low (includes priority 0)</span></div>
+            <div id="activity-chart" class="activity-chart" role="img" aria-label="Area chart of high, medium, and low priority alerts over the last 60 seconds"></div>
+          </div>
+          <div class="dashboard-chart-card protocol-card">
+            <h3>Protocol activity</h3>
+            <p class="muted">Alert counts by detected protocol</p>
+            <div id="protocol-chart" class="protocol-chart"></div>
+          </div>
+        </div>
+        <p class="dashboard-note">These charts show alerts detected by Snort, not all network traffic.</p>
+      </section>
+
+      <section class="panel dashboard-table-panel" id="ip-monitoring">
+        <div class="panel-header"><div><h2>Devices Seen in Alerts</h2><p class="muted">Traffic grouped by IP address type</p></div><span class="muted" id="ip-table-updated">Waiting for data</span></div>
+        <div class="ip-family-scroll" tabindex="0" aria-label="Scrollable IPv4 and IPv6 alert tables">
+          <div class="ip-family-grid">
+            <section class="address-family-section">
+              <div class="address-family-heading"><div><span class="family-pill ipv4-pill">IPv4</span><h3>IPv4 activity</h3></div><span class="muted" id="ipv4-count">0 pairs</span></div>
+              <table class="dashboard-table">
+            <thead><tr><th>Source IP</th><th>Destination IP</th><th>Alerts</th><th>Priority</th><th>Last seen</th></tr></thead>
+            <tbody id="ipv4-table-body"><tr><td colspan="5">Waiting for alert data...</td></tr></tbody>
+              </table>
+            </section>
+            <section class="address-family-section">
+              <div class="address-family-heading"><div><span class="family-pill ipv6-pill">IPv6</span><h3>IPv6 activity</h3></div><span class="muted" id="ipv6-count">0 pairs</span></div>
+              <table class="dashboard-table">
+            <thead><tr><th>Source IP</th><th>Destination IP</th><th>Alerts</th><th>Priority</th><th>Last seen</th></tr></thead>
+            <tbody id="ipv6-table-body"><tr><td colspan="5">Waiting for alert data...</td></tr></tbody>
+              </table>
+            </section>
+            <section class="address-family-section mixed-family-section" id="mixed-family-section" hidden>
+              <div class="address-family-heading"><div><span class="family-pill mixed-pill">Other</span><h3>Mixed or unrecognized addresses</h3></div><span class="muted" id="mixed-count">0 pairs</span></div>
+              <table class="dashboard-table">
+            <thead><tr><th>Source IP</th><th>Destination IP</th><th>Alerts</th><th>Priority</th><th>Last seen</th></tr></thead>
+            <tbody id="mixed-table-body"></tbody>
+              </table>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel recent-alert-panel" id="recent-alerts">
+        <div class="panel-header">
+          <h2>Recent Alerts</h2>
+          <div class="panel-actions">
+            <span class="muted">Refreshes every 10 seconds</span>
+            <button class="ghost small" id="export-alerts-pdf" type="button">Save incident report as PDF</button>
+          </div>
+        </div>
+        <p class="muted" id="alert-status">Waiting for server...</p>
+        <div class="log-source-chart" aria-label="Top sources of Snort alerts">
+          <div class="log-source-chart-heading">
+            <h3>Top Sources of Snort Alerts</h3>
+            <span class="muted" id="source-chart-status">Counts from the loaded alert log.</span>
+          </div>
+          <div id="source-alert-chart" class="source-alert-chart"></div>
+        </div>
+        <section class="incident-report alert-insights-panel" id="alert-insights" aria-labelledby="incident-report-heading">
+          <h2 id="incident-report-heading">What the alerts may indicate</h2>
+          <p class="muted">Event types are estimated from Snort alert signatures. A flood pattern is a warning to investigate, not proof of a DDoS attack.</p>
+          <ul class="stat-list" id="incident-report-list"><li>Waiting for alert data...</li></ul>
+        </section>
+        <div class="alert-toolbar" aria-label="Search and filter alerts">
+          <label>Search alerts<input id="alert-search" type="search" placeholder="IP address, alert name, or SID" autocomplete="off"></label>
+          <label>Severity<select id="alert-severity"><option value="all">All severities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="informational">Informational</option><option value="unassigned">Unassigned</option></select></label>
+          <label>Protocol<select id="alert-protocol"><option value="all">All protocols</option></select></label>
+          <label>From date<input id="alert-date-from" type="date"></label>
+          <label>To date<input id="alert-date-to" type="date"></label>
+        </div>
+        <p class="muted alert-results" id="alert-results" aria-live="polite"></p>
+        <ul class="alert-list" id="alert-list"></ul>
+      </section>
+
+    </main>
+    <script defer src="logout.js?v=1"></script>
+      <script defer src="theme.js?v=1"></script>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>local.rules Editor</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo-data.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="local-rules.js"></script>
+    <script defer src="admin-auth.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <main class="shell single">
+      <header class="hero">
+        <p class="eyebrow">Snort Rules</p>
+        <h1>Rules</h1>
+        <p class="subtitle">Choose what Snort warns you about. <a href="guide.html#use-restricted">How to use this page</a></p>
+      </header>
+      <section class="panel" id="block-list">
+        <h2>Restricted websites</h2>
+        <p class="muted">Type a website or an IP address, then choose Add. Snort alerts when a device on your network uses it.
+          Nothing is blocked: this system detects and reports.</p>
+        <form id="block-form" class="host-ip-form">
+          <label for="block-input">Website or IP address</label>
+          <div class="host-ip-input-row">
+            <input id="block-input" type="text" placeholder="example.com or 203.0.113.9" autocomplete="off" autocapitalize="none" spellcheck="false" />
+            <button class="primary small" type="submit">Add</button>
+          </div>
+        </form>
+        <button class="ghost small" id="block-adult" type="button" disabled>Add common adult websites</button>
+        <p id="block-state" role="status">Loading the list…</p>
+        <ul id="block-entries" class="custom-ip-list block-entries" aria-label="Restricted websites and addresses"></ul>
+        <div class="rule-manager-actions">
+          <p class="muted" id="block-message" role="status" aria-live="polite"></p>
+          <button class="ghost" id="undo-blocks" type="button" disabled>Undo changes</button>
+          <button class="primary" id="save-blocks" type="button" disabled>Save list</button>
+        </div>
+      </section>
+      <section class="panel" id="rule-switches">
+        <h2>Turn rules on or off</h2>
+        <p class="muted">A rule that is off stays in the file, but Snort does not use it. Changes start after you save.</p>
+        <div class="host-ip-form">
+          <label for="rule-search">Find a rule</label>
+          <input id="rule-search" type="search" placeholder="Name or SID, such as flood or 1000050" autocomplete="off" spellcheck="false" />
+        </div>
+        <p id="rule-count" role="status">Loading the rules…</p>
+        <div id="rule-list" class="rule-list"></div>
+        <div class="rule-manager-actions">
+          <p class="muted" id="switch-message" role="status" aria-live="polite"></p>
+          <button class="ghost" id="undo-switches" type="button" disabled>Undo switches</button>
+          <button class="primary" id="save-switches" type="button" disabled>Save rules</button>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>local.rules</h2>
+            <p class="muted">Rules directory: <span id="rules-directory">loading...</span> · saving tests the rules, restarts Snort and requires Ubuntu password plus authenticator code</p>
+          </div>
+          <button class="ghost small" id="reload-rules" type="button">Reload</button>
+        </div>
+        <p class="muted" id="manager-status" role="status" aria-live="polite">Loading local.rules...</p>
+        <textarea id="local-rules-editor" class="local-rules-notepad" spellcheck="false" wrap="off" readonly aria-label="local.rules notepad editor"></textarea>
+        <div class="rule-manager-actions">
+          <a class="ghost button-link" href="service.html">Back to Service</a>
+          <button class="primary" id="save-rules" type="button" disabled>Save local.rules</button>
+        </div>
+      </section>
+    </main>
+    <script defer src="logout.js"></script>
+      <script defer src="theme.js"></script>
+  </body>
+</html>

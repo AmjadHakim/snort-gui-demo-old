@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local Setup</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo-data.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="local.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">Local Setup</p>
+        <h1>System and Config</h1>
+        <p class="subtitle">See the interface and files Snort uses, and change its configuration.</p>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Detected Settings</h2>
+          <button class="ghost small" id="refresh-local" type="button">
+            Refresh
+          </button>
+        </div>
+        <p class="muted" id="config-status">Waiting for server...</p>
+        <div class="focus-card">
+          <div class="focus-item">
+            <span>Snort network interface (Wi-Fi / Ethernet)</span>
+            <strong id="interface-name">-</strong>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-row">
+            <span>Config path <small class="file-check" id="check-config"></small></span>
+            <span class="config-value"><strong id="config-path">-</strong> <a class="ghost button-link small" href="snort-conf.html">Edit</a></span>
+          </div>
+          <div class="summary-row">
+            <span>Alert log <small class="file-check" id="check-log"></small></span>
+            <strong id="log-path">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>Rules directory <small class="file-check" id="check-rules"></small></span>
+            <span class="config-value"><strong id="rules-dir">-</strong> <a class="ghost button-link small" href="local-rules.html">Edit local.rules</a></span>
+          </div>
+          <div class="summary-row">
+            <span>Permission to save changes <small class="file-check" id="check-helper"></small></span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="summary">
+        <a class="nav-card" href="index.html">
+          <div>
+            <span class="badge">Back</span>
+            <h2>Return Home</h2>
+            <p>Go back to the main menu.</p>
+          </div>
+        </a>
+      </aside>
+    </main>
+    <script defer src="logout.js"></script>
+      <script defer src="theme.js"></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin accounts · Snort GUI</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="admins.js?v=3"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div><div class="bg-orb orb-b"></div>
+    <main class="shell single">
+      <header class="hero"><p class="eyebrow">Snort GUI</p><h1>Admin accounts</h1><p class="subtitle">Create an account for another administrator.</p></header>
+      <section class="panel">
+        <h2>Existing administrators</h2>
+        <ul class="stat-list" id="admin-list"><li>Loading accounts…</li></ul>
+      </section>
+      <section class="panel">
+        <h2>Create admin account</h2>
+        <p class="muted">A temporary username and password will be generated. The new admin must choose a username and password, enroll an authenticator, and save a 12-word recovery phrase on first sign-in. Snort service and rule changes also require a valid Ubuntu administrator password.</p>
+        <form id="admin-create-form">
+          <label for="admin-name-start">Starting username</label>
+          <input id="admin-name-start" minlength="3" maxlength="64" value="admin" required />
+          <button class="primary" type="submit" id="admin-create-button">Generate credentials</button>
+        </form>
+        <p class="login-error" id="admin-error" role="alert" hidden></p>
+        <section id="generated-credentials" class="panel" hidden aria-live="polite">
+          <h3>Temporary credentials — shown once</h3>
+          <p><strong>Username:</strong> <code id="generated-username"></code></p>
+          <p><strong>Password:</strong> <code id="generated-password"></code></p>
+          <p class="muted">Give these directly to the new administrator. They must replace them during first sign-in.</p>
+        </section>
+        <a class="ghost button-link" href="index.html">Back to control panel</a>
+      </section>
+    </main>
+    <script defer src="logout.js?v=1"></script>
+    <script defer src="theme.js?v=1"></script>
+  </body>
+</html>

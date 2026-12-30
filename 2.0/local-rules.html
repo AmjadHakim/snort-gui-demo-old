@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>local.rules Editor</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="local-rules.js?v=6"></script>
+    <script defer src="admin-auth.js?v=1"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <main class="shell single">
+      <header class="hero">
+        <p class="eyebrow">Snort Rules</p>
+        <h1>Rules</h1>
+      </header>
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>local.rules</h2>
+            <p class="muted">Rules directory: <span id="rules-directory">loading...</span> · saving tests the rules, restarts Snort and requires Ubuntu password plus authenticator code</p>
+          </div>
+          <button class="ghost small" id="reload-rules" type="button">Reload</button>
+        </div>
+        <p class="muted" id="manager-status" role="status" aria-live="polite">Loading local.rules...</p>
+        <textarea id="local-rules-editor" class="local-rules-notepad" spellcheck="false" wrap="off" aria-label="local.rules notepad editor"></textarea>
+        <div class="rule-manager-actions">
+          <a class="ghost button-link" href="service.html">Back to Service</a>
+          <button class="primary" id="save-rules" type="button">Save local.rules</button>
+        </div>
+      </section>
+    </main>
+    <script defer src="logout.js?v=1"></script>
+      <script defer src="theme.js?v=1"></script>
+  </body>
+</html>

@@ -1,12 +1,12 @@
-// The demos are on the same address as this page, so it can read which page is open in the frame.
+// The demos are in folders next to this page, so it can read which page is open in the frame.
 const VERSIONS = [
-  { name: "1.0", folder: "../snort-gui-demo/", note: "The first version, without sign-in." },
+  { name: "1.0", folder: "1.0/", note: "The first version, without sign-in." },
   {
-    name: "2.0", folder: "../snort-gui-2.0-demo/", note: "Added sign-in, website lookups and rule editing.",
+    name: "2.0", folder: "2.0/", note: "Added sign-in, website lookups and rule editing.",
     store: "snort-demo-2.0", signedIn: { setupDone: true, signedIn: true },
   },
   {
-    name: "2.5.1", folder: "../snort-gui-2.5-demo/", note: "Added alert history, watched PCs, auditors and an activity log.",
+    name: "2.5.1", folder: "2.5.1/", note: "Added alert history, watched PCs, auditors and an activity log.",
     store: "snort-demo-2.5.1", signedIn: { setupDone: true, user: "demo" },
   },
   {
