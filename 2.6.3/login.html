@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in · Snort GUI</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo-data.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="login.js"></script>
+  </head>
+  <body class="login-page">
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <main class="login-shell">
+      <section class="login-card" aria-labelledby="login-title">
+        <p class="eyebrow">Snort GUI · Protected access</p>
+        <h1 id="login-title">Welcome back</h1>
+        <p class="muted" id="login-description">Enter your username and password to continue.</p>
+        <form id="login-form">
+          <div id="password-step">
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username" required />
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+            <p class="caps-lock-status" id="caps-lock-status" role="status" aria-live="polite" hidden></p>
+          </div>
+          <div id="totp-step" hidden>
+            <label for="code">Authenticator code</label>
+            <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code" />
+            <button class="login-back" id="back-button" type="button">Back to password</button>
+          </div>
+          <p class="login-error" id="login-error" role="alert" hidden></p>
+          <button class="login-submit" type="submit">Sign in</button>
+        </form>
+        <p class="recovery-link"><a href="recover.html">Forgot your password? Use your recovery phrase.</a></p>
+        <p class="recovery-link"><a href="guide.html">Getting started guide</a></p>
+        <p class="login-footnote" id="login-footnote">Your authenticator code will be requested after your password is verified.</p>
+      </section>
+    </main>
+      <script defer src="theme.js"></script>
+  </body>
+</html>

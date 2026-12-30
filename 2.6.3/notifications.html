@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snort GUI - Phone Notifications</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo-data.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="notifications.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div><div class="bg-orb orb-b"></div>
+    <main class="shell single">
+      <header class="hero"><p class="eyebrow">Snort GUI</p><h1>Phone Notifications</h1><p class="subtitle">Get a Telegram message when Snort finds a high alert.</p></header>
+
+      <section class="panel telegram-panel">
+        <h2>Telegram</h2>
+        <p id="telegram-status" role="status">Loading...</p>
+        <p class="login-error" id="telegram-error" role="alert" hidden></p>
+
+        <div id="telegram-connected" hidden>
+          <h3>Accounts that get the messages</h3>
+          <ul class="telegram-accounts" id="telegram-accounts"></ul>
+          <p>All phones that use one of these Telegram accounts get the messages.</p>
+          <div class="telegram-buttons">
+            <button class="primary" id="telegram-switch" type="button"></button>
+            <button class="ghost" id="telegram-invite" type="button">Add another account</button>
+            <button class="ghost" id="telegram-test" type="button">Send a test message</button>
+            <button class="ghost" id="telegram-remove" type="button">Disconnect</button>
+          </div>
+        </div>
+
+        <div id="telegram-setup" hidden>
+          <h3>Step 1: Make your own bot</h3>
+          <ol>
+            <li>Open Telegram and search for <strong>@BotFather</strong>. Take the one with the blue check mark.</li>
+            <li>Press <strong>Start</strong> and send <code>/newbot</code>.</li>
+            <li>Type a name, such as “My Snort alerts”. Then type a username that ends in <code>bot</code>.</li>
+            <li>BotFather answers with a token. Copy it and paste it here. Keep it secret, because it lets anyone write as your bot.</li>
+          </ol>
+          <form id="telegram-form" class="host-ip-form">
+            <label for="telegram-token">Bot token</label>
+            <div class="host-ip-input-row">
+              <input id="telegram-token" type="password" autocomplete="off" spellcheck="false" placeholder="123456789:ABC..." required />
+              <button class="primary small" type="submit">Next</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="telegram-pending" hidden>
+          <h3 id="telegram-pending-title"></h3>
+          <p>Scan this code with the phone, or open <a id="telegram-link" target="_blank" rel="noopener noreferrer"></a>. Press <strong>Start</strong> in Telegram, then come back here.</p>
+          <div class="setup-qr" id="telegram-picture"><img id="telegram-qr" alt="QR code that opens your bot in Telegram" /></div>
+          <div class="telegram-buttons">
+            <button class="primary" id="telegram-finish" type="button">I pressed Start</button>
+            <button class="ghost" id="telegram-back" type="button"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>What is sent</h2>
+        <ul>
+          <li>High alerts. An account can also get medium alerts, which come more often. Each account gets the same alert from the same address at most once in 5 hours, with a count of what came in between.</li>
+          <li>The name of the rule, how often it fired, and the time. Some medium alerts have the name of a website in them. IP addresses are not sent, because Telegram can read the messages of a bot. Open the GUI to see them.</li>
+          <li>Answers to the questions below, only to connected accounts. They also count medium and low alerts.</li>
+          <li>Nobody can change Snort or this GUI through Telegram.</li>
+          <li>This computer must be on, with the GUI running and connected to the internet.</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>Ask the bot</h2>
+        <p>Write a question in simple English, such as “Is Snort ok?”, “Any attack yesterday?”, “How many alerts this week?”, “What is a port scan?” or “What should I do?”. You can also tap a button under the chat, or send a command:</p>
+        <ul>
+          <li><code>/new</code> shows the alerts of the last hour.</li>
+          <li><code>/high</code> shows the high alerts of the last 24 hours.</li>
+          <li><code>/today</code> counts the alerts of today.</li>
+          <li><code>/status</code> tells whether Snort is running.</li>
+          <li><code>/help</code> shows what you can ask.</li>
+        </ul>
+        <p>The bot looks for words it knows. It uses no AI, so it does not understand everything. It answers while the notifications are on. Who asked, and for what, is written to the Activity Log.</p>
+      </section>
+    </main>
+    <script defer src="logout.js"></script>
+    <script defer src="theme.js"></script>
+  </body>
+</html>

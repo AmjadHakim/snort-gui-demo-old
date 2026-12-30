@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin setup · Snort GUI</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo-data.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="setup.js"></script>
+  </head>
+  <body class="login-page">
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <main class="login-shell">
+      <section class="login-card" aria-labelledby="setup-title">
+        <p class="eyebrow">First-time setup · <span id="setup-progress">Step 1 of 3</span></p>
+        <h1 id="setup-title" tabindex="-1">Create admin account</h1>
+        <p class="muted" id="setup-description">Choose the username and password you will use to open the Snort GUI.</p>
+        <form id="setup-form">
+          <div id="account-step">
+            <p class="setup-instructions">Have these ready: paper and a pen, and your phone with an authenticator app. Google Authenticator and Microsoft Authenticator are free in your phone’s app store.</p>
+            <label for="username">Username</label>
+            <input id="username" autocomplete="username" minlength="3" maxlength="64" aria-describedby="username-help" required />
+            <p class="field-help" id="username-help">At least 3 letters or numbers, without spaces.</p>
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="new-password" minlength="12" aria-describedby="password-help" required />
+            <p class="field-help" id="password-help">At least 12 characters, with a capital letter, a small letter, a number, and a symbol such as ! or #.</p>
+            <label for="confirmation">Type the password again</label>
+            <input id="confirmation" type="password" autocomplete="new-password" minlength="12" required />
+            <button class="ghost small" id="generate-starter" type="button">Suggest a username and password</button>
+            <p id="starter-credentials" class="muted" role="status" hidden></p>
+          </div>
+          <div id="words-step" hidden>
+            <div class="words-warning" role="note" aria-labelledby="words-warning-title">
+              <p class="words-warning-title" id="words-warning-title"><span aria-hidden="true">⚠</span> STOP: you can lose this account</p>
+              <ul>
+                <li><strong>You see these 12 words only once.</strong> After setup, nobody can show them to you again.</li>
+                <li><strong>If you forget your password and do not have the words, you lose this account.</strong> Nobody can reset the password for you, not even another admin.</li>
+                <li><strong>Anyone who gets the words can change your password.</strong> Do not take a photo or screenshot, and never send them to anyone.</li>
+              </ul>
+              <p class="words-warning-action">Write them on paper now. Keep the paper in a safe place: the same words work every time.</p>
+            </div>
+            <ol class="recovery-words" id="recovery-words"></ol>
+            <button class="ghost small" id="copy-recovery-phrase" type="button">Copy words</button>
+            <label for="recovery-confirmation">Type the 12 words in order, with a space between them</label>
+            <input id="recovery-confirmation" autocomplete="off" autocapitalize="none" spellcheck="false" />
+            <label class="recovery-saved-check"><input id="recovery-saved" type="checkbox" /> I wrote the 12 words on paper. I understand that if I lose them and forget my password, I lose this account.</label>
+          </div>
+          <div id="app-step" hidden>
+            <ol class="setup-list">
+              <li>Open the authenticator app on your phone.</li>
+              <li>Tap <strong>+</strong> to add an account, then choose to scan a QR code.</li>
+              <li>Point the phone at this picture:</li>
+            </ol>
+            <div class="setup-qr" id="setup-qr" hidden><img id="qr-image" alt="Authenticator setup QR code" /></div>
+            <p class="setup-qr-fallback" id="qr-fallback" role="status" hidden>The picture could not be shown. Enter the setup key below in the app instead.</p>
+            <details class="setup-key" id="setup-key">
+              <summary>Can’t scan it? Use a setup key</summary>
+              <p class="field-help">In the app, choose to enter a setup key, and type this key. If the app asks, the type is time-based.</p>
+              <div class="totp-secret-wrap"><code id="totp-secret"></code><button class="ghost small" id="copy-secret" type="button">Copy key</button></div>
+            </details>
+            <label for="code">Type the 6-digit code the app shows for Snort GUI</label>
+            <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" aria-describedby="code-help" />
+            <p class="field-help" id="code-help">The code changes every 30 seconds. You need a code from this app each time you sign in.</p>
+          </div>
+          <p class="login-error" id="setup-error" role="alert" hidden></p>
+          <button class="login-submit" type="submit">Continue</button>
+          <button class="login-back" id="back-button" type="button" hidden>Back</button>
+        </form>
+        <p class="recovery-link"><a href="guide.html" target="_blank" rel="noopener">Need help? Read the getting started guide.</a></p>
+        <p class="login-footnote">Your account is saved only on this computer.</p>
+      </section>
+    </main>
+      <script defer src="theme.js"></script>
+  </body>
+</html>

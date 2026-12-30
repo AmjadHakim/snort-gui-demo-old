@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snort Service</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo-data.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="service.js"></script>
+    <script defer src="admin-auth.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">Service</p>
+        <h1>Snort Service Control</h1>
+        <p class="subtitle">Start, stop, or restart the Snort service.</p>
+      </header>
+
+      <section id="service-status-panel" class="panel">
+        <div class="panel-header">
+          <h2>Status</h2>
+          <button class="ghost small" id="refresh-status" type="button">
+            Refresh
+          </button>
+        </div>
+        <p class="muted" id="service-message">Waiting for server...</p>
+        <div class="summary-card">
+          <div class="summary-row">
+            <span>Service state</span>
+            <span id="service-status" class="status-pill unknown">unknown</span>
+          </div>
+          <div class="summary-row">
+            <span>Snort version</span>
+            <span id="snort-version">—</span>
+          </div>
+          <div class="summary-row">
+            <span>Running time</span>
+            <span id="service-uptime">—</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="ghost" id="stop-service" type="button">Stop</button>
+          <button class="ghost" id="start-service" type="button">Start</button>
+          <button class="primary" id="restart-service" type="button">
+            Restart
+          </button>
+        </div>
+      </section>
+
+      <section id="service-local-rules" class="panel service-rules-panel">
+        <h2>Local Rules</h2>
+        <p class="muted">Open the rule manager to review, add, or remove local rules.</p>
+        <a class="primary rule-manager-link" href="local-rules.html">Open Rule Manager</a>
+      </section>
+
+      <section class="panel" id="remote-access">
+        <h2>Remote connection address</h2>
+        <h3>Open on another device</h3>
+        <div id="remote-ready" hidden>
+          <p>This works on Windows, Mac, Linux, Android, iPhone and iPad. Nothing of Snort is installed there.</p>
+          <ol>
+            <li>Install Tailscale on that device, from <strong>tailscale.com/download</strong> or its app store.</li>
+            <li>Sign in there with the same Tailscale account as on this computer.</li>
+            <li>Scan the code, or open the address in a browser. Then sign in to the GUI as usual.</li>
+          </ol>
+          <div class="setup-qr"><img id="remote-qr" alt="QR code with the address of this GUI" /></div>
+          <p><a id="remote-link" target="_blank" rel="noopener noreferrer"></a></p>
+          <button class="ghost small" id="copy-remote-link" type="button">Copy address</button>
+        </div>
+        <p id="remote-problem" role="status">Checking the connection…</p>
+        <div class="service-address-summary">
+          <h3>Addresses that open this GUI</h3>
+          <p class="muted">This computer tried each of its addresses. Those that do not open the GUI are left out.</p>
+          <ul class="stat-list" id="service-host-ips" aria-live="polite"><li>Loading device addresses…</li></ul>
+        </div>
+        <p class="muted">The address above is found automatically. Add an address here only if you use another name for this computer.</p>
+        <form id="public-ip-form" class="host-ip-form">
+          <label for="public-ip-input">Tailscale MagicDNS hostname</label>
+          <div class="host-ip-input-row">
+            <input id="public-ip-input" type="text" placeholder="device.tailnet.ts.net or https://device.tailnet.ts.net" autocomplete="url" />
+            <button class="primary small" type="submit">Add address</button>
+          </div>
+          <p class="muted" id="public-ip-message" role="status">Enter the full name ending in .ts.net. Network Setup shows an HTTPS link. Tailscale Serve may need one-time administrator setup.</p>
+        </form>
+        <ul id="custom-ip-list" class="custom-ip-list" aria-label="Saved custom IP addresses"></ul>
+        <p class="muted">The GUI requires an admin sign-in. Its backend listens on loopback; remote access is provided through Tailscale HTTPS on port 443.</p>
+      </section>
+
+      <aside id="service-sidebar" class="summary">
+        <section class="service-gui-controls">
+          <h2>Snort GUI</h2>
+          <p class="muted">Restart or turn off the GUI backend. Both actions leave the Snort service running. Each action requires the Ubuntu administrator password and authenticator code.</p>
+          <div class="actions">
+            <button class="ghost" id="restart-gui" type="button">Restart GUI</button>
+            <button class="ghost" id="stop-gui" type="button">Turn off Snort GUI</button>
+          </div>
+          <p class="muted" id="gui-message" role="status"></p>
+        </section>
+        <h2>Notes</h2>
+        <p class="muted">
+          Start, stop, and restart each require the Ubuntu administrator password and a fresh authenticator code.
+        </p>
+        <a class="nav-card" href="index.html">
+          <div>
+            <span class="badge">Back</span>
+            <h2>Return Home</h2>
+            <p>Go back to the main menu.</p>
+          </div>
+        </a>
+      </aside>
+    </main>
+    <script defer src="logout.js"></script>
+      <script defer src="theme.js"></script>
+  </body>
+</html>

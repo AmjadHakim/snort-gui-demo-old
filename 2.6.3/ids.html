@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live IDS</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo-data.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="ids.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell ids-shell">
+      <header class="hero">
+        <p class="eyebrow">Live IDS</p>
+        <h1>Source IP Activity</h1>
+        <p class="subtitle">
+          See which source IPs are triggering alerts and where they come from.
+        </p>
+      </header>
+
+      <section class="panel ids-sources-panel">
+        <div class="panel-header">
+          <h2>Top Source IPs</h2>
+          <button class="ghost small" id="refresh-ids" type="button">
+            Refresh
+          </button>
+        </div>
+        <p class="muted" id="ids-status">Waiting for server...</p>
+        <ul class="stat-list" id="ids-list"></ul>
+      </section>
+
+      <section class="panel ids-chart-panel">
+        <div class="panel-header">
+          <h2>Live Alerts by Source</h2>
+          <span class="status-pill unknown" id="ids-chart-total">0 alerts</span>
+        </div>
+        <p class="muted" id="ids-chart-status">Alert counts for the last 24 hours.</p>
+        <div class="ids-chart-wrap">
+          <div class="ids-chart" id="ids-chart" role="img" aria-label="Alert counts by source IP"></div>
+        </div>
+        <div class="ids-chart-legend" id="ids-chart-legend" aria-label="Source names and alert counts"></div>
+      </section>
+
+      <aside class="summary ids-summary">
+        <div class="panel-header">
+          <h2>Last Alert From Source</h2>
+          <span class="status-pill unknown" id="ids-count">0 sources</span>
+        </div>
+        <p class="muted" id="ids-log">Log: -</p>
+        <div class="summary-card">
+          <div class="summary-row">
+            <span>Selected IP</span>
+            <strong id="ids-ip">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>Hostname</span>
+            <strong id="ids-host">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>Alert count</span>
+            <strong id="ids-total">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>Last alert</span>
+            <strong id="ids-last">-</strong>
+          </div>
+        </div>
+        <a class="nav-card" href="index.html">
+          <div>
+            <span class="badge">Back</span>
+            <h2>Return Home</h2>
+            <p>Go back to the main menu.</p>
+          </div>
+        </a>
+        <a class="nav-card" href="dns.html">
+          <div>
+            <span class="badge">DNS</span>
+            <h2>DNS Queries</h2>
+            <p>View observed domains and public IPs.</p>
+          </div>
+        </a>
+      </aside>
+    </main>
+    <script defer src="logout.js"></script>
+      <script defer src="theme.js"></script>
+  </body>
+</html>

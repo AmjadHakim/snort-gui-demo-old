@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>snort.lua Editor</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo-data.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="admin-auth.js"></script>
+    <script defer src="snort-conf.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <main class="shell single">
+      <header class="hero">
+        <p class="eyebrow">Snort configuration</p>
+        <h1>snort.lua</h1>
+        <p class="subtitle">This file tells Snort which network to protect, which rules to use, and where to write alerts.</p>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Your file</h2>
+            <p class="muted">Ubuntu keeps this file private, so opening and saving each ask for your Ubuntu password and a new authenticator code.</p>
+          </div>
+          <button class="primary" id="open-config" type="button">Open snort.lua</button>
+        </div>
+        <p class="muted" id="config-status" role="status" aria-live="polite">Choose Open snort.lua to see and change it. The examples below are visible without opening it.</p>
+        <div id="config-editor-area" hidden>
+          <textarea id="config-editor" class="local-rules-notepad" spellcheck="false" wrap="off" aria-label="snort.lua editor"></textarea>
+          <p class="muted">Snort tests your changes first. If it finds a mistake, your old file stays in use. The version you replace is kept as <code>/etc/snort3/snort.lua.gui-backup</code>.</p>
+        </div>
+        <div class="rule-manager-actions">
+          <a class="ghost button-link" href="local.html">Back to Local Setup</a>
+          <button class="primary" id="save-config" type="button" disabled>Save and restart Snort</button>
+        </div>
+      </section>
+
+      <section class="panel" id="config-examples">
+        <h2>Examples: common changes</h2>
+        <p class="muted">Snort 3 uses another format than Snort 2.9. Text after <code>--</code> is a comment, and most settings need a comma at the end. After you open the file, <strong>Find in my file</strong> jumps to the line to change.</p>
+        <div class="config-example">
+          <h3>Set the network to protect</h3>
+          <p>Use your own network range. The last part, <code>/24</code>, covers all addresses that start with the same three numbers.</p>
+          <pre><code>HOME_NET = '192.168.1.0/24'</code></pre>
+          <button class="ghost small" type="button" data-find="HOME_NET\s*=">Find in my file</button>
+        </div>
+        <div class="config-example">
+          <h3>Protect more than one network</h3>
+          <p>Put them in square brackets, with commas.</p>
+          <pre><code>HOME_NET = '[192.168.1.0/24,10.0.0.0/24]'</code></pre>
+          <button class="ghost small" type="button" data-find="HOME_NET\s*=">Find in my file</button>
+        </div>
+        <div class="config-example">
+          <h3>Choose who counts as outside</h3>
+          <p><code>any</code> also reports traffic between your own devices. <code>!$HOME_NET</code> means everyone except your network, which gives fewer alerts.</p>
+          <pre><code>EXTERNAL_NET = '!$HOME_NET'</code></pre>
+          <button class="ghost small" type="button" data-find="EXTERNAL_NET\s*=">Find in my file</button>
+        </div>
+        <div class="config-example">
+          <h3>Turn a rule file on or off</h3>
+          <p>These lines are in the <code>ips</code> section. Add <code>#</code> at the start to turn a file off. Remove it to turn it on. Keep <code>local.rules</code> on, because it holds your own rules.</p>
+          <pre><code>include /etc/snort3/rules/local.rules
+# include /etc/snort3/rules/standard.rules</code></pre>
+          <button class="ghost small" type="button" data-find="include\s+/etc/snort3/rules/">Find in my file</button>
+        </div>
+        <div class="config-example">
+          <h3>Get fewer alerts from one rule</h3>
+          <p>These lines are in the <code>event_filter</code> section. This one keeps one alert per sender every 60 seconds. Use the SID that the Alerts page shows.</p>
+          <pre><code>{ gid = 1, sid = 1000001, type = 'limit', track = 'by_src', count = 1, seconds = 60 },</code></pre>
+          <button class="ghost small" type="button" data-find="\{\s*gid\s*=\s*1,\s*sid">Find in my file</button>
+        </div>
+        <div class="config-example">
+          <h3>Let Snort check for ARP spoofing (MITM)</h3>
+          <p>Use your router’s IP address and MAC address; the MAC Address Watch on the Network Dashboard shows both.</p>
+          <pre><code>arp_spoof = { hosts = { { ip = '192.168.1.1', mac = 'aa:bb:cc:dd:ee:ff' } } }</code></pre>
+          <button class="ghost small" type="button" data-find="arp_spoof\s*=">Find in my file</button>
+        </div>
+        <div class="config-example">
+          <h3>Snort misses traffic on a virtual machine</h3>
+          <p>Virtual network cards can leave packets with wrong checksums, and Snort then ignores them. This line makes it read them anyway.</p>
+          <pre><code>network = { checksum_eval = 'none' }</code></pre>
+          <button class="ghost small" type="button" data-find="network\s*=">Find in my file</button>
+        </div>
+        <div class="config-example">
+          <h3>Where alerts are written</h3>
+          <p>The GUI reads the file that this line makes. Do not remove it, or the Alerts page stays empty.</p>
+          <pre><code>alert_fast = { file = true }</code></pre>
+          <button class="ghost small" type="button" data-find="alert_fast\s*=">Find in my file</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Example: a small, complete snort.lua</h2>
+        <p>This shows how the parts fit together. It loads only your own <code>local.rules</code>. Don’t replace your whole file with it: the file from the setup also loads the standard rules, the alert limits and more checks.</p>
+        <button class="ghost small" id="copy-example" type="button">Copy example</button>
+        <pre class="config-full-example"><code id="example-config">-- 1. Networks: change 192.168.1.0/24 to your own network.
+HOME_NET = '192.168.1.0/24'
+EXTERNAL_NET = 'any'
+
+-- 2. Names that rules refer to, such as HTTP_PORTS.
+include '/opt/snort3/etc/snort3/snort_defaults.lua'
+
+-- 3. Follow connections, so rules can use "flow" and see split packets.
+stream = { }
+stream_ip = { }
+stream_icmp = { }
+stream_tcp = { }
+stream_udp = { }
+
+-- 4. Recognize web traffic, so rules can look inside it.
+http_inspect = { }
+wizard = default_wizard
+binder =
+{
+    { when = { service = 'http' }, use = { type = 'http_inspect' } },
+    { use = { type = 'wizard' } }
+}
+
+-- 5. Names for alert types and links.
+references = default_references
+classifications = default_classifications
+
+-- 6. Rules.
+ips =
+{
+    variables = default_variables,
+    rules = [[
+include /etc/snort3/rules/local.rules
+    ]]
+}
+
+-- 7. The alert file that the GUI reads.
+alert_fast = { file = true }</code></pre>
+      </section>
+    </main>
+    <script defer src="logout.js"></script>
+    <script defer src="theme.js"></script>
+  </body>
+</html>

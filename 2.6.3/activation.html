@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Activate admin account · Snort GUI</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo-data.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="activation.js"></script>
+  </head>
+  <body class="login-page">
+    <div class="bg-orb orb-a"></div><div class="bg-orb orb-b"></div>
+    <main class="login-shell">
+      <section class="login-card" aria-labelledby="activation-title">
+        <p class="eyebrow">Snort GUI · New account</p>
+        <h1 id="activation-title">Set up your account</h1>
+        <p class="muted" id="activation-description">Keep the generated username if you like, and choose a new password.</p>
+        <form id="activation-form">
+          <div id="activation-account-step">
+            <label for="activation-username">Username (you may keep this)</label>
+            <input id="activation-username" autocomplete="username" minlength="3" maxlength="64" required />
+            <label for="activation-password">New strong password</label>
+            <input id="activation-password" type="password" autocomplete="new-password" minlength="12" required />
+            <label for="activation-confirmation">Confirm password</label>
+            <input id="activation-confirmation" type="password" autocomplete="new-password" minlength="12" required />
+          </div>
+          <div id="activation-security-step" hidden>
+            <p class="recovery-warning"><strong>SAVE THESE 12 WORDS:</strong> Write this backup list on paper in the exact order shown and keep it somewhere private. Anyone who sees these words can reset your GUI password. Your authenticator code is still required to sign in. If you lose the phrase, it cannot be recovered. Enter the words below to prove you saved them.</p>
+            <div class="recovery-phrase-card"><code id="activation-recovery-phrase"></code><button class="ghost small" id="activation-copy-recovery" type="button">Copy phrase</button></div>
+            <label class="recovery-saved-check"><input id="activation-recovery-saved" type="checkbox" /> I already saved the 12-word recovery passphrase.</label>
+            <label for="activation-recovery-confirmation">Confirm recovery phrase</label>
+            <input id="activation-recovery-confirmation" autocomplete="off" spellcheck="false" />
+            <p class="setup-instructions setup-qr-heading">Enroll your authenticator app with this QR code or setup key.</p>
+            <div class="setup-qr" id="activation-qr" hidden><img id="activation-qr-image" alt="Authenticator setup QR code" /></div>
+            <p class="setup-qr-fallback" id="activation-qr-fallback" hidden>QR unavailable; enter the setup key manually.</p>
+            <div class="totp-secret-wrap"><code id="activation-totp-secret"></code><button class="ghost small" id="activation-copy-secret" type="button">Copy key</button></div>
+            <label for="activation-code">Authenticator code</label>
+            <input id="activation-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" />
+          </div>
+          <p class="login-error" id="activation-error" role="alert" hidden></p>
+          <button class="login-submit" type="submit" id="activation-submit">Continue</button>
+        </form>
+      </section>
+    </main>
+    <script defer src="theme.js"></script>
+  </body>
+</html>

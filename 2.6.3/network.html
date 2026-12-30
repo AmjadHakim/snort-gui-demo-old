@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Network Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo-data.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="report-pdf.js"></script>
+    <script defer src="network.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell network-shell">
+      <header class="hero">
+        <p class="eyebrow">Network</p>
+        <h1>Network Dashboard</h1>
+        <p class="subtitle">Monitor alert activity, IP traffic, and connected devices.</p>
+      </header>
+
+      <div class="section-nav-row">
+        <nav class="section-nav" aria-label="Network dashboard sections">
+          <a href="#activity-section">Overview</a>
+          <a href="#mac-watch">MAC Watch</a>
+          <a href="#ip-monitoring">IP Monitoring</a>
+          <a href="watched.html">Watched PCs</a>
+          <a href="dns.html">DNS Queries</a>
+          <a href="#recent-alerts">Recent Alerts</a>
+          <a href="#network-settings">Network Setup</a>
+        </nav>
+        <a class="nav-card config-home" href="index.html">
+          <div>
+            <span class="badge">Exit</span>
+            <h2>Return Home</h2>
+            <p>Go back to the main menu.</p>
+          </div>
+        </a>
+      </div>
+
+      <aside class="summary config-summary" id="network-settings">
+        <section class="config-item server-ip-config">
+          <div class="panel-header">
+            <h2>Server IPs</h2>
+            <button class="ghost small" id="refresh-host" type="button">Refresh</button>
+          </div>
+          <p class="muted">Addresses that open this GUI. Those that do not answer are left out.</p>
+          <ul class="stat-list" id="host-ips"></ul>
+        </section>
+      </aside>
+
+      <section class="panel dashboard-panel" id="activity-section">
+        <div class="panel-header">
+          <div>
+            <h2>Real-Time Alert Activity</h2>
+            <p class="muted">Totals for the last 24 hours, and a chart of the last 60 seconds · refreshes every 10 seconds</p>
+          </div>
+          <span class="status-pill unknown" id="dashboard-live">Connecting</span>
+        </div>
+        <div class="dashboard-stats">
+          <article class="dashboard-stat"><span>Total alerts</span><strong id="stat-total">0</strong></article>
+          <article class="dashboard-stat"><span>Unique source IPs</span><strong id="stat-sources">0</strong></article>
+          <article class="dashboard-stat"><span>High priority</span><strong id="stat-high">0</strong></article>
+          <article class="dashboard-stat"><span>Flood-rule alerts</span><strong id="stat-flood">0</strong></article>
+          <article class="dashboard-stat"><span>Snort service</span><strong id="stat-service">Checking</strong></article>
+        </div>
+        <p class="dashboard-note">Flood rules from local.rules: more than 50 ICMP echo, 100 TCP SYN, 500 UDP, 200 big server answers (amplification), or 500 TCP packets without a connection to one destination within 10 seconds. This count shows matching Snort alerts from the last 24 hours; it does not count all packets.</p>
+        <div class="dashboard-charts">
+          <div class="dashboard-chart-card">
+            <h3>Alert activity by priority</h3>
+            <div class="chart-legend"><span class="legend-high">High</span><span class="legend-medium">Medium</span><span class="legend-low">Low (includes priority 0)</span></div>
+            <div id="activity-chart" class="activity-chart" role="img" aria-label="Area chart of high, medium, and low priority alerts over the last 60 seconds"></div>
+          </div>
+          <div class="dashboard-chart-card protocol-card">
+            <h3>Protocol activity</h3>
+            <p class="muted">Alert counts by detected protocol, last 24 hours</p>
+            <div id="protocol-chart" class="protocol-chart"></div>
+          </div>
+        </div>
+        <p class="dashboard-note">These numbers and charts show alerts detected by Snort, not all network traffic. Normal activity, such as pings and DNS lookups, is left out.</p>
+      </section>
+
+      <section class="panel mac-panel" id="mac-watch">
+        <div class="panel-header">
+          <div>
+            <h2>MAC Address Watch</h2>
+            <p class="muted" id="mac-status">Waiting for data...</p>
+          </div>
+          <span class="status-pill unknown" id="mac-pill">Checking</span>
+        </div>
+        <ul class="mac-warnings" id="mac-warnings"></ul>
+        <p class="login-error" id="mac-error" role="alert" hidden></p>
+        <p class="dashboard-note">The first MAC address seen for each IP address is taken as the right one, so compare the gateway’s with the label on your router. Only devices this computer talks to are checked. A clone that copies both the MAC and the IP address cannot be seen here.</p>
+      </section>
+
+      <section class="panel dashboard-table-panel" id="ip-monitoring">
+        <div class="panel-header"><div><h2>Devices Seen in Alerts</h2><p class="muted">Last 24 hours, grouped by IP address type</p></div><span class="muted" id="ip-table-updated">Waiting for data</span></div>
+        <div class="ip-family-scroll" tabindex="0" aria-label="Scrollable IPv4 and IPv6 alert tables">
+          <div class="ip-family-grid">
+            <section class="address-family-section">
+              <div class="address-family-heading"><div><span class="family-pill ipv4-pill">IPv4</span><h3>IPv4 activity</h3></div><span class="muted" id="ipv4-count">0 pairs</span></div>
+              <table class="dashboard-table">
+            <thead><tr><th>Source IP</th><th>Destination IP</th><th>Alerts</th><th>Priority</th><th>Last seen</th></tr></thead>
+            <tbody id="ipv4-table-body"><tr><td colspan="5">Waiting for alert data...</td></tr></tbody>
+              </table>
+            </section>
+            <section class="address-family-section">
+              <div class="address-family-heading"><div><span class="family-pill ipv6-pill">IPv6</span><h3>IPv6 activity</h3></div><span class="muted" id="ipv6-count">0 pairs</span></div>
+              <table class="dashboard-table">
+            <thead><tr><th>Source IP</th><th>Destination IP</th><th>Alerts</th><th>Priority</th><th>Last seen</th></tr></thead>
+            <tbody id="ipv6-table-body"><tr><td colspan="5">Waiting for alert data...</td></tr></tbody>
+              </table>
+            </section>
+            <section class="address-family-section mixed-family-section" id="mixed-family-section" hidden>
+              <div class="address-family-heading"><div><span class="family-pill mixed-pill">Other</span><h3>Mixed or unrecognized addresses</h3></div><span class="muted" id="mixed-count">0 pairs</span></div>
+              <table class="dashboard-table">
+            <thead><tr><th>Source IP</th><th>Destination IP</th><th>Alerts</th><th>Priority</th><th>Last seen</th></tr></thead>
+            <tbody id="mixed-table-body"></tbody>
+              </table>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel recent-alert-panel" id="recent-alerts">
+        <div class="panel-header">
+          <h2>Recent Alerts</h2>
+          <div class="panel-actions">
+            <span class="muted">The report lists every stored alert by day, or only the From and To dates chosen below</span>
+            <button class="ghost small" id="export-alerts-pdf" type="button">Save incident report as PDF</button>
+          </div>
+        </div>
+        <p class="muted" id="alert-status">Waiting for server...</p>
+        <div class="log-source-chart" aria-label="Top sources of Snort alerts">
+          <div class="log-source-chart-heading">
+            <h3>Top Sources of Snort Alerts</h3>
+            <span class="muted" id="source-chart-status">Counts for the last 24 hours.</span>
+          </div>
+          <div id="source-alert-chart" class="source-alert-chart"></div>
+        </div>
+        <div class="alert-toolbar" aria-label="Search and filter alerts">
+          <label>Search alerts<input id="alert-search" type="search" placeholder="Alert name, SID, or any IP" autocomplete="off"></label>
+          <label>Source IP<input id="alert-source-ip" type="search" list="alert-source-ips" placeholder="Any source" autocomplete="off" spellcheck="false"></label>
+          <label>Destination IP<input id="alert-destination-ip" type="search" list="alert-destination-ips" placeholder="Any destination" autocomplete="off" spellcheck="false"></label>
+          <label>Severity<select id="alert-severity"><option value="all">All severities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="informational">Informational</option><option value="unassigned">Unassigned</option></select></label>
+          <label>Protocol<select id="alert-protocol"><option value="all">All protocols</option><option value="tcp">TCP</option><option value="udp">UDP</option><option value="icmp">ICMP</option><option value="other">Other</option></select></label>
+          <label>From date<input id="alert-date-from" type="date"></label>
+          <label>To date<input id="alert-date-to" type="date"></label>
+        </div>
+        <datalist id="alert-source-ips"></datalist>
+        <datalist id="alert-destination-ips"></datalist>
+        <label class="recovery-saved-check"><input id="alert-normal" type="checkbox" /> <span>Also show normal activity<span id="normal-count"></span>: pings, DNS lookups and website visits</span></label>
+        <p class="muted alert-results" id="alert-results" aria-live="polite"></p>
+        <ul class="alert-list" id="alert-list"></ul>
+        <button class="ghost" id="alert-more" type="button" hidden>Show more alerts</button>
+      </section>
+
+    </main>
+    <script defer src="logout.js"></script>
+      <script defer src="theme.js"></script>
+  </body>
+</html>

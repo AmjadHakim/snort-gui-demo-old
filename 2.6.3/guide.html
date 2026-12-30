@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Getting started · Snort GUI</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo-data.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="guide.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div><div class="bg-orb orb-b"></div>
+    <a class="top-back" href="index.html">Back<span> to control panel</span></a>
+    <main class="shell single guide">
+      <header class="hero">
+        <p class="eyebrow">Snort GUI</p>
+        <h1>Getting started</h1>
+        <p class="subtitle">New here? Follow steps 1 to 3 once. After that, you only need the desktop icon.</p>
+      </header>
+
+      <nav class="section-nav" aria-label="Steps">
+        <a href="#install">1. Set up</a>
+        <a href="#account">2. First account</a>
+        <a href="#open">3. Open</a>
+        <a href="#sign-in">4. Sign in</a>
+        <a href="#every-day">5. Every day</a>
+        <a href="#features">6. How to use</a>
+        <a href="#help">Problems</a>
+      </nav>
+
+      <section class="panel" id="install">
+        <h2>1. Set up this computer (once)</h2>
+        <p>You need Ubuntu 24.04 (Ubuntu 26.04 no longer offers Snort), an internet connection, and the password you use to install programs on this computer.</p>
+        <ol>
+          <li>Open the project folder in the <strong>Files</strong> app.</li>
+          <li>Right-click <code>setup-snort3.sh</code> and choose <strong>Run as a Program</strong>.</li>
+          <li>Follow the questions in the window. If you are not sure about one, press <kbd>Enter</kbd> to use the suggested answer.</li>
+        </ol>
+        <p>It installs Snort, finds your network by itself, connects Snort to the GUI, puts a <strong>Snort GUI</strong> icon on your desktop, and opens the GUI in your browser. When you type your password, nothing appears on the screen. That is normal.</p>
+        <p>You can run <code>setup-snort3.sh</code> again at any time. It skips what is already done and repairs what is missing.</p>
+        <details>
+          <summary>“Run as a Program” is missing</summary>
+          <p>Right-click an empty space in the folder, choose <strong>Open in Terminal</strong>, and run:</p>
+          <pre><code>bash setup-snort3.sh</code></pre>
+        </details>
+        <details>
+          <summary>Do it by hand instead</summary>
+          <p>These are the commands that <code>setup-snort3.sh</code> runs for you. Run them in order in a terminal in the project folder.</p>
+          <p>Install Snort and the tools the GUI uses:</p>
+          <pre><code>sudo apt install snort python3 tcpdump acl zenity</code></pre>
+          <p>Let the GUI start and stop Snort and save rules:</p>
+          <pre><code>sudo sh ./scripts/install-polkit-helper.sh</code></pre>
+          <p>Let your account read the Snort alerts:</p>
+          <pre><code>sudo sh ./scripts/fix_snort_log_access.sh</code></pre>
+          <p>Optional, for the DNS page. Every user of this computer can then capture network traffic, so skip it on a shared computer:</p>
+          <pre><code>sudo setcap cap_net_raw=eip "$(command -v tcpdump)"</code></pre>
+          <p>Open the GUI:</p>
+          <pre><code>chmod +x *.sh scripts/*.sh snort_gui_control.py &amp;&amp; ./snort_gui_control.py open</code></pre>
+        </details>
+      </section>
+
+      <section class="panel" id="account">
+        <h2>2. Create the first administrator (once)</h2>
+        <p>Your browser shows <strong>Create admin account</strong>. Do this on the Snort computer itself. Have paper, a pen, and your phone ready. You have 30 minutes after the first page.</p>
+        <ol>
+          <li><strong>Choose a username and password.</strong> The password needs at least 12 characters, with a capital letter, a small letter, a number, and a symbol such as <code>!</code> or <code>#</code>.</li>
+          <li><strong>Write down 12 words.</strong> They are shown only once, and they are the only way to reset a forgotten password. Type them on the page to confirm.</li>
+          <li><strong>Connect your phone.</strong> Install an authenticator app, such as Google Authenticator or Microsoft Authenticator. In the app, tap <strong>+</strong>, scan the QR code on the page, and type the 6-digit code the app shows.</li>
+        </ol>
+        <p>To add another person later, open <strong>Admin Accounts</strong>. Choose <strong>Auditor</strong> for people who only need to see the alerts. Don’t share one account.</p>
+      </section>
+
+      <section class="panel" id="open">
+        <h2>3. Open the GUI</h2>
+        <ol>
+          <li>Double-click the <strong>Snort GUI</strong> icon on your desktop. You can also find it in the applications menu.</li>
+          <li>Choose <strong>Open</strong>. If the GUI is off, choose <strong>Start</strong> and sign in.</li>
+        </ol>
+        <p>The GUI opens in your browser. Its address on this computer is <a href="http://localhost:8000/">http://localhost:8000</a>.</p>
+      </section>
+
+      <section class="panel" id="sign-in">
+        <h2>4. Sign in</h2>
+        <ol>
+          <li>Enter your username and password.</li>
+          <li>Enter the current code from your authenticator app.</li>
+        </ol>
+        <p>Each code works once, so wait for the next one if you need another. An account can be signed in on one device at a time.</p>
+      </section>
+
+      <section class="panel" id="every-day">
+        <h2>5. Every day</h2>
+        <table class="guide-table">
+          <tbody>
+            <tr><th scope="row">See alerts</th><td>Control Panel, then <strong>Alerts</strong></td></tr>
+            <tr><th scope="row">Start or stop Snort</th><td>Control Panel, then <strong>Service Control</strong></td></tr>
+            <tr><th scope="row">Get an alert for a website or IP address</th><td><strong>Service Control</strong>, then <strong>Open Rule Manager</strong>. Type it under <strong>Restricted websites</strong>, choose <strong>Add</strong>, then <strong>Save list</strong>. Nothing is blocked.</td></tr>
+            <tr><th scope="row">Turn a rule on or off</th><td><strong>Service Control</strong>, then <strong>Open Rule Manager</strong>. Use the switch next to the rule, then <strong>Save rules</strong>.</td></tr>
+            <tr><th scope="row">Add or edit a rule</th><td>The same page, in the text of <strong>local.rules</strong>. See <a href="#use-other-rules">Use other rules</a>.</td></tr>
+            <tr><th scope="row">Change Snort’s settings</th><td><strong>Local Setup</strong>, then <strong>Edit</strong> next to the config path. The page has examples, such as setting your network.</td></tr>
+            <tr><th scope="row">See who changed what</th><td><strong>Activity Log</strong></td></tr>
+            <tr><th scope="row">Turn off the GUI</th><td>The desktop icon, then <strong>Turn off</strong>. Snort keeps running.</td></tr>
+            <tr><th scope="row">Start with the computer</th><td>Run <code>setup-snort3.sh</code> again and answer <strong>y</strong> when it asks</td></tr>
+            <tr><th scope="row">Use a phone or another computer</th><td>Install Tailscale on both devices and sign in with the same account. Then open <strong>Service Control</strong> here and scan the code under <strong>Open on another device</strong></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel" id="features">
+        <h2>6. How to use each part</h2>
+        <p>Every part opens from the <strong>Control Panel</strong>. This system finds and reports. It does not block anything.</p>
+
+        <h3 id="use-ticker">The moving line on the Control Panel</h3>
+        <p>It shows the alerts of the last 24 hours that are worth a look. <strong>H</strong> is high, <strong>MED</strong> is medium, and <strong>LOW</strong> is low. The number says how often the alert came. The arrow compares the last hour with the hour before. Point at the line to stop it, or click it to open the alerts.</p>
+
+        <h3 id="use-alerts">Check an alert</h3>
+        <ol>
+          <li>Open <strong>Alerts</strong> and go to <strong>Recent Alerts</strong>.</li>
+          <li>Set <strong>Severity</strong> to <strong>High</strong> to see the most important ones first.</li>
+          <li>Look at the source and destination IP address. Ask yourself if you know both devices.</li>
+        </ol>
+        <p>An alert means that the traffic matched a rule. It does not prove an attack. Pings, DNS lookups and website visits are hidden until you tick <strong>Also show normal activity</strong>.</p>
+
+        <h3 id="use-watched">Follow one PC</h3>
+        <p>Only watch PCs that you own or manage, and tell the people who use them. An administrator adds the PC:</p>
+        <ol>
+          <li>Open <strong>Watched PCs</strong>.</li>
+          <li>Under <strong>Devices seen on the network</strong>, choose the PC. This fills in its MAC and IP address. If it is not there, type the MAC address yourself.</li>
+          <li>Type a name you will recognize, such as “Office PC”.</li>
+          <li>Keep the IP address if this PC should always have it. You then get a warning when that changes. Otherwise, clear the field.</li>
+          <li>Choose <strong>Watch this PC</strong>.</li>
+        </ol>
+        <p>Choose <strong>Show activity</strong> on its card to see its alerts and website lookups. The list starts empty, because a PC is followed from the moment you add it.</p>
+        <details>
+          <summary>How to find the MAC address of a PC</summary>
+          <p>On Windows, open Command Prompt and run <code>getmac /v</code>. On Linux, run <code>ip link</code>. On a phone, it is in the details of the Wi-Fi network. Phones often use a different, private address for each network, so take the one shown for your own Wi-Fi.</p>
+        </details>
+
+        <h3 id="use-restricted">Get an alert for a website</h3>
+        <ol>
+          <li>Open <strong>Service Control</strong>, then <strong>Open Rule Manager</strong>.</li>
+          <li>Under <strong>Restricted websites</strong>, type the website, such as <code>example.com</code>, and choose <strong>Add</strong>. This also covers names in front of it, such as <code>www.example.com</code>.</li>
+          <li>Choose <strong>Save list</strong>, then enter the Ubuntu password of the Snort computer (not your GUI password) and your authenticator code. Snort restarts with the new list.</li>
+        </ol>
+        <p>You get an alert that starts with <strong>RESTRICTED</strong>. The website still opens, unless you also turn on blocking.</p>
+        <p>No alert? The device may still remember the address of the website from an earlier visit. Restart the device and open the website again. A VPN or encrypted DNS in the browser can also hide the visit.</p>
+
+        <h3 id="use-blocking">Block the restricted websites</h3>
+        <p>This needs Snort 3, and it only works for PCs that use the Snort computer as their gateway.</p>
+        <ol>
+          <li>The first time, open a terminal in the project folder of the Snort computer and run <code>./ips/setup.sh</code>. This also turns blocking on.</li>
+          <li>On the other PC, set the default gateway to the IP address of the Snort computer. On Windows, it is in the IPv4 settings of the network.</li>
+          <li>On the Rules page, use the switch under <strong>Block restricted websites</strong>. Enter the Ubuntu password of the Snort computer and your authenticator code.</li>
+          <li>Restart the browser on the other PC, because connections that are already open stay open.</li>
+        </ol>
+        <p><strong>Last blocked</strong> shows which websites were stopped, and for which PC. A VPN can get around the blocking.</p>
+
+        <h3 id="use-rules">Turn off a rule that you do not need</h3>
+        <ol>
+          <li>On the same page, go to <strong>Turn rules on or off</strong> and type a part of its name in <strong>Find a rule</strong>.</li>
+          <li>Use the switch, then choose <strong>Save rules</strong>. Nothing changes before you save.</li>
+        </ol>
+
+        <h3 id="use-other-rules">Use other rules</h3>
+        <p>Rules that you write yourself or copy from the internet work too. The alert shows the name of the rule and says in plain words what kind of traffic it is.</p>
+        <ol>
+          <li>On the same page, go to <strong>local.rules</strong> and paste the rule below the others. Rules for Snort 2.9 often do not work in Snort 3, so take the ones for your version. This example works in both. It shows who connects to a camera on port 8080:
+            <pre><code>alert tcp any any -&gt; $HOME_NET 8080 (msg:"CAMERA - Connection"; flags:S; classtype:misc-activity; sid:1100001; rev:1;)</code></pre></li>
+          <li>Check three parts of the rule. <code>msg</code> is the name that the alert gets. <code>classtype</code> is the kind of traffic, and the GUI uses it to explain the alert. <code>sid</code> is the number. Every rule needs its own, and this GUI uses 1000001 to 1000099, so start yours at 1100001.</li>
+          <li>Choose <strong>Save local.rules</strong>. Snort tests the rules first. If there is a mistake, the old file stays.</li>
+        </ol>
+        <p>To see the rule behind an alert, choose <strong>Show technical details</strong> on the alert. Many rules also have links to pages about the security hole.</p>
+
+        <h3 id="use-mac">MAC address warnings</h3>
+        <p>Open <strong>Alerts</strong> and go to <strong>MAC Address Watch</strong>. A warning means that an IP address suddenly belongs to another device. This can be an attack, but also a new router or network card. Choose <strong>This is expected</strong> if you know the reason. <strong>Clear</strong> only removes the warning.</p>
+
+        <h3 id="use-telegram">Get alerts on your phone</h3>
+        <p>You need the free Telegram app. An administrator connects it:</p>
+        <ol>
+          <li>In Telegram, search for <strong>@BotFather</strong>, press <strong>Start</strong> and send <code>/newbot</code>. Type a name, then a username that ends in <code>bot</code>. Copy the token that you get.</li>
+          <li>In the GUI, open <strong>Phone Notifications</strong>, paste the token and choose <strong>Next</strong>.</li>
+          <li>Scan the code with your phone and press <strong>Start</strong> in Telegram.</li>
+          <li>Back in the GUI, choose <strong>I pressed Start</strong>. Your bot then says that it is connected.</li>
+        </ol>
+        <p>All phones with the same Telegram account get the messages. For somebody with another account, choose <strong>Add another account</strong> and let them scan the new code and press <strong>Start</strong>. Then choose <strong>I pressed Start</strong>.</p>
+        <p>You get a message for high alerts only. If you also want medium alerts, turn on <strong>Also medium alerts</strong> next to the account. To ask for more, write to the bot, for example “any attack yesterday?” or “is Snort ok?”, or tap a button under the chat. The bot only reads, so nobody can change Snort with it. A message holds the name of the rule, the number of alerts and the time, but no IP addresses. Keep the token secret. If somebody else saw it, send <code>/revoke</code> to @BotFather and connect again with the new one.</p>
+
+        <h3 id="use-dns">See which websites were looked up</h3>
+        <p>Open <strong>Alerts</strong>, then <strong>DNS Queries</strong>. <strong>Suspicious</strong> means that the name looks like a fake or harmful website. Apps look up names by themselves, so a name does not prove that somebody opened the website.</p>
+
+        <h3 id="use-reports">Save a report</h3>
+        <table class="guide-table">
+          <tbody>
+            <tr><th scope="row">Alerts</th><td><strong>Alerts</strong>, then <strong>Recent Alerts</strong>. Choose the dates if you need only some days, then <strong>Save incident report as PDF</strong>.</td></tr>
+            <tr><th scope="row">Website lookups</th><td><strong>DNS Queries</strong>, then <strong>Export PDF</strong></td></tr>
+            <tr><th scope="row">Who did what in the GUI</th><td><strong>Activity Log</strong>, then <strong>Save full report as PDF</strong></td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="use-accounts">What an auditor can do</h3>
+        <p>An auditor can see the alerts, Live IDS, DNS queries, watched PCs and the activity log, and can save the reports. Only an administrator can change something.</p>
+      </section>
+
+      <section class="panel" id="upgrade">
+        <h2>Upgrade to Snort 3</h2>
+        <p>Open a terminal in the project folder. The first command only tests the upgrade and changes nothing. The second one makes a backup of <code>snort.lua</code> and your rules, converts them, and asks before it switches.</p>
+        <pre><code>./upgrade.sh check
+./upgrade.sh</code></pre>
+        <p>Your accounts and alert history stay. To go back to Snort 2.9, run:</p>
+        <pre><code>./upgrade.sh undo</code></pre>
+      </section>
+
+      <section class="panel" id="help">
+        <h2>If something goes wrong</h2>
+        <p>Try <code>setup-snort3.sh</code> first: it finds and repairs most problems. To see what is ready without changing anything, open a terminal in the project folder and run:</p>
+        <pre><code>bash setup-snort3.sh check</code></pre>
+        <dl class="guide-help">
+          <dt>The page does not open</dt>
+          <dd>Double-click the <strong>Snort GUI</strong> icon and choose <strong>Start</strong>.</dd>
+          <dt>The icon does not open</dt>
+          <dd>Right-click it and choose <strong>Allow Launching</strong>. If you moved the project folder, run <code>setup-snort3.sh</code> again.</dd>
+          <dt>Snort does not start</dt>
+          <dd>Run <code>setup-snort3.sh</code> again. It finds the right network interface and starts Snort.</dd>
+          <dt>“Permission denied” for the Snort log</dt>
+          <dd>Run <code>setup-snort3.sh</code> again and refresh the page.</dd>
+          <dt>Is a file missing?</dt>
+          <dd>Open <strong>Local Setup</strong>. Each file shows ✓ Found, or ✗ with what to do. Running <code>setup-snort3.sh</code> puts missing Snort files back and keeps the files you changed.</dd>
+          <dt>No alerts</dt>
+          <dd>Check that Snort is active in <strong>Service Control</strong>. A quiet network can also have no alerts.</dd>
+          <dt>A watched PC shows no activity</dt>
+          <dd>It is followed from the moment you added it, so wait a little and use that PC. The GUI only sees traffic that reaches this computer.</dd>
+          <dt>“DNS capture stopped”</dt>
+          <dd>Run <code>setup-snort3.sh</code> again and answer <strong>y</strong> for the DNS page. An update of <code>tcpdump</code> can remove this permission.</dd>
+          <dt>The authenticator code is always wrong</dt>
+          <dd>Set the clock to automatic on both the phone and this computer, then use a new code.</dd>
+          <dt>“Already logged in on another device”</dt>
+          <dd>Log out there, or wait until it has been unused for 10 minutes.</dd>
+          <dt>Forgotten password</dt>
+          <dd>On the sign-in page, choose <strong>Forgot your password?</strong> and use your 12 words. The same words work again next time, so keep the paper.</dd>
+        </dl>
+        <a class="ghost button-link" id="guide-back" href="index.html">Go to the Snort GUI</a>
+      </section>
+    </main>
+    <script defer src="theme.js"></script>
+  </body>
+</html>

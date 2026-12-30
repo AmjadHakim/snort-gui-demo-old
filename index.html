@@ -9,21 +9,20 @@
   </head>
   <body>
     <header>
-      <div class="title">
-        <h1>Snort GUI: old versions</h1>
-        <p id="note">Pick a version. All data is made up.</p>
+      <div class="top">
+        <div class="title">
+          <h1>Snort GUI: old versions</h1>
+          <p id="note">Pick a version. All data is made up.</p>
+        </div>
+        <nav id="versions" aria-label="Version"></nav>
+        <!-- "opener" lets the new tab copy the demo sign-in. Without it, the demo starts at setup. -->
+        <a id="full" target="_blank" rel="opener">Open in new tab</a>
       </div>
-      <!-- The demos sit next to this one, online and on disk, so relative links work in both. -->
-      <nav aria-label="Versions">
-        <a href="../snort-gui-demo/" target="demo" data-version="1.0"
-           data-note="The first version. All data is made up.">1.0</a>
-        <a href="../snort-gui-2.0-demo/" target="demo" data-version="2.0"
-           data-note="Adds admin sign-in. Press Skip setup at the bottom to go straight in.">2.0</a>
-        <a href="../snort-gui-2.5-demo/" target="demo" data-version="2.5.1"
-           data-note="Adds watched PCs and a guide. Press Skip setup at the bottom to go straight in.">2.5.1</a>
-        <a id="full" class="full" href="../snort-gui-demo/" target="_blank" rel="noopener">Open full page</a>
-      </nav>
+      <div class="bottom">
+        <nav id="pages" aria-label="Page"></nav>
+      </div>
     </header>
     <iframe name="demo" id="demo" title="Snort GUI demo" src="about:blank"></iframe>
+    <noscript><p>This page needs JavaScript.</p></noscript>
   </body>
 </html>

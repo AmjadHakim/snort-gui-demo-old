@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snort GUI</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="demo-data.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="api.js"></script>
+    <script defer src="index.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell single">
+      <header class="hero">
+        <p class="eyebrow">Snort GUI</p>
+        <h1>Control Panel</h1>
+      </header>
+
+      <section class="ticker" id="alert-ticker" aria-label="Important alerts in the last 24 hours">
+        <span class="ticker-offline">Offline</span>
+        <a class="ticker-window" href="network.html" title="Alerts in the last 24 hours. The arrow compares the last hour with the hour before.">
+          <canvas id="ticker-board"></canvas>
+        </a>
+      </section>
+
+      <section class="panel">
+        <div class="quick-start">
+          <div>
+            <span class="badge">Quick Start</span>
+            <h2>Pick a section</h2>
+            <p>
+              Use these buttons to jump straight to the page you need.
+            </p>
+          </div>
+          <div class="quick-actions">
+            <a class="primary-link" href="local.html">1) Local Setup</a>
+            <a class="primary-link" href="network.html">2) Alerts</a>
+            <a class="primary-link" href="ids.html">3) Live IDS</a>
+            <a class="primary-link" href="service.html">4) Service Control</a>
+            <a class="primary-link" href="admins.html">5) Admin Accounts</a>
+            <a class="primary-link" href="activity.html">6) Activity Log</a>
+            <a class="primary-link" href="guide.html">7) Getting Started</a>
+            <a class="primary-link" href="watched.html">8) Watched PCs</a>
+            <a class="primary-link" href="notifications.html">9) Phone Notifications</a>
+          </div>
+        </div>
+        <div class="panel-header">
+          <h2>Server IPs</h2>
+          <button class="ghost small" id="refresh-host" type="button">
+            Refresh
+          </button>
+        </div>
+        <ul class="stat-list" id="host-ips"></ul>
+      </section>
+    </main>
+    <script defer src="logout.js"></script>
+      <script defer src="theme.js"></script>
+  </body>
+</html>
