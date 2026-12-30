@@ -1,26 +1,13 @@
-# Snort GUI 1.0 demo
+# Snort GUI: old versions
 
-A preview of the first version of my Snort GUI, kept as basic as it was.
+One page to look at the older Snort GUI versions. Pick a version at the top and its demo opens below.
 
-**Open the demo:** <https://amjadhakim.github.io/snort-gui-demo/>
+**Open the page:** <https://amjadhakim.github.io/snort-gui-demo-old/>
 
-- All alerts, IP addresses and devices are made up.
-- The demo isn't connected to Snort. The Start, Stop and Restart buttons only change the text on the page.
-- The pages and design are the same as in version 1.0. `demo.js` supplies the sample data in place of the Python server.
-
-## Pages
-
-| Page | What it shows |
+| Version | Demo |
 |---|---|
-| Home | Links to every page, server IPs and connected devices |
-| Local Setup | Home network, interface and Snort file locations |
-| Alerts + Rules | Alerts and rule files |
-| Live IDS | The IP addresses that cause alerts |
-| Service Control | Snort status, with Start, Stop and Restart buttons |
+| 1.0 | <https://amjadhakim.github.io/snort-gui-demo/> |
+| 2.0 | <https://amjadhakim.github.io/snort-gui-2.0-demo/> |
+| 2.5.1 | <https://amjadhakim.github.io/snort-gui-2.5-demo/> |
 
-## Known issues in 1.0
-
-The demo keeps these as they were:
-
-- Live IDS doesn't count TCP and UDP alerts.
-- The gateway always shows `-`.
+All data in the demos is made up, and they are not connected to Snort.
